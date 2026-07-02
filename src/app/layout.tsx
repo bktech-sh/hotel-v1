@@ -44,6 +44,26 @@ export const metadata: Metadata = {
     title: "Grand Malindo Hotel — Highland Sanctuary, West Sumatra",
     description:
       "A private highland retreat above Bukittinggi in the Minangkabau highlands of West Sumatra.",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Grand Malindo Hotel — poolside pavilions and palms at dusk, a luxury highland retreat in West Sumatra, Indonesia",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Grand Malindo Hotel — Highland Sanctuary, West Sumatra",
+    description:
+      "A private highland retreat above Bukittinggi in the Minangkabau highlands of West Sumatra.",
+    images: ["/og-image.jpg"],
+  },
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
   robots: { index: true, follow: true },
 };
