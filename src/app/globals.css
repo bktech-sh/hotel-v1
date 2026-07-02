@@ -1,26 +1,259 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   Grand Malindo Hotel — Design Tokens
+   Source of truth: design-system/grand-malindo-hotel/MASTER.md
+   Style: Liquid Glass · Palette: warm-luxury (obsidian / stone / aged gold / ivory)
+   Type: Playfair Display (display) + Inter (body) — "Classic Elegant" pairing
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm-neutral luxury palette (ui-ux-pro-max "E-commerce Luxury" scale) */
+  --color-obsidian: #1c1917;
+  --color-ink: #0c0a09;
+  --color-stone: #44403c;
+  --color-ivory: #fafaf9;
+  --color-cream: #f5f1ea;
+  --color-gold: #a16207; /* aged gold — AA on ivory (5.1:1) */
+  --color-gold-soft: #c99a3f; /* lifted gold for text on dark surfaces (4.7:1+) */
+  --color-brass: #854d0e; /* accent hover / pressed */
+
+  --background: var(--color-ivory);
+  --foreground: var(--color-obsidian);
+  --muted: #f5f5f4;
+  --muted-foreground: #57534e; /* 6.5:1 on ivory */
+  --border: #e7e5e4;
+  --card: #ffffff;
+  --card-foreground: var(--color-obsidian);
+  --accent: var(--color-gold);
+  --accent-foreground: var(--color-ivory);
+  --ring: var(--color-gold);
+
+  /* Dark surfaces (hero / experiences / footer) */
+  --surface-dark: var(--color-ink);
+  --surface-dark-elevated: var(--color-obsidian);
+  --on-dark: var(--color-ivory);
+  --on-dark-muted: #d6d3d1; /* 7:1+ on ink */
+
+  /* Editorial type scale (major-third-ish, intentional not default) */
+  --text-eyebrow: 0.75rem; /* 12px — tracked labels */
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem; /* 17px body for luxury reading comfort */
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --text-4xl: 3.5rem;
+  --text-5xl: 4.75rem;
+  --text-6xl: 6rem;
+
+  /* Spacing rhythm (4/8 base, section tiers) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 5rem;
+  --space-section: 8rem; /* vertical rhythm between major sections */
+
+  /* Liquid glass system (ui-ux-pro-max style tokens) */
+  --glass-blur: 18px;
+  --glass-saturate: 140%;
+  --glass-light: rgba(255, 255, 255, 0.14);
+  --glass-light-strong: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --glass-dark: rgba(20, 16, 14, 0.55);
+  --glass-dark-border: rgba(255, 255, 255, 0.12);
+
+  /* Elevation scale */
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.06);
+  --shadow-md: 0 8px 24px -8px rgba(28, 25, 23, 0.18);
+  --shadow-lg: 0 24px 60px -20px rgba(28, 25, 23, 0.35);
+  --shadow-glass: 0 12px 40px -12px rgba(12, 10, 9, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+
+  /* Motion — slow, cinematic, restrained */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-enter: 520ms;
+  --dur-hover: 260ms;
+
+  --radius: 2px; /* sharp, editorial — not rounded/"appy" */
+  --radius-glass: 14px;
 }
 
+/* Map tokens into Tailwind v4 theme so utilities exist (bg-background, text-gold, etc.) */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-obsidian: var(--color-obsidian);
+  --color-ink: var(--color-ink);
+  --color-stone: var(--color-stone);
+  --color-ivory: var(--color-ivory);
+  --color-cream: var(--color-cream);
+  --color-gold: var(--color-gold);
+  --color-gold-soft: var(--color-gold-soft);
+  --color-brass: var(--color-brass);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --radius-sm: var(--radius);
+  --radius-glass: var(--radius-glass);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* Tracked, uppercase eyebrow label — recurring editorial motif */
+.eyebrow {
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* -------- Liquid glass surfaces (used with purpose: nav, cards, booking bar) -- */
+.glass {
+  background: var(--glass-light);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-dark {
+  background: var(--glass-dark);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-dark-border);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Thin luminous top edge — "inner light" refraction cue */
+.glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 42%
+  );
+  pointer-events: none;
+}
+
+/* Scrim helpers to guarantee 4.5:1 text contrast over photography */
+.scrim-bottom {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 10, 9, 0) 0%,
+    rgba(12, 10, 9, 0.15) 45%,
+    rgba(12, 10, 9, 0.82) 100%
+  );
+}
+.scrim-full {
+  background: radial-gradient(
+      120% 100% at 20% 30%,
+      rgba(12, 10, 9, 0.35) 0%,
+      rgba(12, 10, 9, 0.62) 60%,
+      rgba(12, 10, 9, 0.78) 100%
+    );
+}
+
+/* Hairline gold rule — recurring divider motif */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold) 20%,
+    var(--color-gold) 80%,
+    transparent
+  );
+}
+
+/* -------- Entrance animation (staggered, cinematic) --------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  animation: rise var(--dur-enter) var(--ease-cinematic) forwards;
+}
+
+/* Slow ken-burns drift for hero imagery */
+@keyframes drift {
+  from {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.16) translate3d(-1.5%, -1.5%, 0);
+  }
+}
+.ken-burns {
+  animation: drift 22s var(--ease-cinematic) alternate infinite;
+}
+
+/* Visible focus ring for keyboard nav (never removed) */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+  }
 }

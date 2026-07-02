@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local AI tooling (skill scaffold — reinstallable via `uipro init --ai claude`)
+/.claude/
