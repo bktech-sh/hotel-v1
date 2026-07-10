@@ -78,7 +78,7 @@ function FeatureRoom({ room }: { room: Room }) {
             <span className="text-sm text-on-dark-muted"> / night</span>
           </p>
           <a
-            href="#reserve"
+            href={`/book/${room.id}`}
             className="group inline-flex min-h-[48px] items-center gap-2 bg-gold px-7 text-sm font-medium text-ivory transition-colors duration-200 hover:bg-brass"
           >
             View suite
@@ -118,7 +118,7 @@ function RoomCard({ room }: { room: Room }) {
             </span>
           </p>
           <a
-            href="#reserve"
+            href={`/book/${room.id}`}
             className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-gold-soft transition-colors hover:text-on-dark"
             aria-label={`View ${room.name}`}
           >

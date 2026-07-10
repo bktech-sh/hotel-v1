@@ -55,7 +55,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <a
-            href="#reserve"
+            href="/book"
             className="hidden items-center bg-gold px-6 py-3 text-sm font-medium text-ivory transition-colors duration-200 hover:bg-brass sm:inline-flex"
           >
             Reserve
@@ -95,7 +95,7 @@ export function Navbar() {
           ))}
           <li>
             <a
-              href="#reserve"
+              href="/book"
               onClick={() => setOpen(false)}
               className="mt-2 flex min-h-[44px] items-center justify-center bg-gold px-6 font-medium text-ivory"
             >

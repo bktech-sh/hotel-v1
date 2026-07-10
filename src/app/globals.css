@@ -28,6 +28,8 @@
   --accent: var(--color-gold);
   --accent-foreground: var(--color-ivory);
   --ring: var(--color-gold);
+  --color-destructive: #b91c1c; /* MASTER.md — form/error states */
+  --color-destructive-soft: #f87171; /* lifted red for text on dark surfaces */
 
   /* Dark surfaces (hero / experiences / footer) */
   --surface-dark: var(--color-ink);
@@ -101,6 +103,8 @@
   --color-brass: var(--color-brass);
   --color-on-dark: var(--on-dark);
   --color-on-dark-muted: var(--on-dark-muted);
+  --color-destructive: var(--color-destructive);
+  --color-destructive-soft: var(--color-destructive-soft);
 
   --font-display: var(--font-display);
   --font-body: var(--font-body);

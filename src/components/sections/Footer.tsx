@@ -13,7 +13,7 @@ export function Footer() {
   return (
     <>
       {/* Final CTA — full-bleed, cinematic */}
-      <section id="reserve" className="relative overflow-hidden bg-ink text-on-dark">
+      <section className="relative overflow-hidden bg-ink text-on-dark">
         <Image
           src="https://images.unsplash.com/photo-1470813740244-df37b8c1edcb?q=80&w=1920&auto=format&fit=crop"
           alt="Nightfall over the mountains seen from the estate — temporary Unsplash photography."

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { useRouter } from "next/navigation";
 import { CalendarBlank, UsersThree, MagnifyingGlass } from "@phosphor-icons/react";
 
 /**
@@ -13,16 +14,26 @@ import { CalendarBlank, UsersThree, MagnifyingGlass } from "@phosphor-icons/reac
  */
 export function BookingBar() {
   const base = useId();
+  const router = useRouter();
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState("2");
 
   const today = "2026-07-02";
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (checkIn) params.set("checkIn", checkIn);
+    if (checkOut) params.set("checkOut", checkOut);
+    if (guests) params.set("guests", guests);
+    router.push(`/book${params.size ? `?${params.toString()}` : ""}`);
+  };
+
   return (
     <form
       aria-label="Check availability"
-      onSubmit={(e) => e.preventDefault()}
+      onSubmit={handleSubmit}
       className="glass glass-sheen relative flex w-full flex-col overflow-hidden rounded-2xl p-1.5 sm:flex-row sm:items-stretch sm:rounded-full sm:py-1.5 sm:pl-3 sm:pr-1.5"
     >
       <Field
