@@ -51,7 +51,7 @@ export function StickyBookBar({
 
   return (
     <div
-      className={`fixed inset-x-3 bottom-3 z-40 transition-all duration-300 ease-[var(--ease-cinematic)] sm:inset-x-6 sm:bottom-6 ${
+      className={`fixed inset-x-3 bottom-3 z-40 transition-all duration-300 ease-[var(--ease-cinematic)] sm:inset-x-6 sm:bottom-6 lg:hidden ${
         hidden ? "pointer-events-none translate-y-[calc(100%+1rem)] opacity-0" : "translate-y-0 opacity-100"
       }`}
       aria-hidden={hidden}
