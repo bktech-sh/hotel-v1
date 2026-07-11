@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
+import { WhatsAppFab } from "@/components/ui/WhatsAppFab";
 import "./globals.css";
 
 // Design system: "Classic Elegant" pairing (ui-ux-pro-max --domain typography)
@@ -80,6 +81,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
+        <WhatsAppFab />
       </body>
     </html>
   );

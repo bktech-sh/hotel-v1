@@ -133,7 +133,6 @@ export function formatDateID(value: string): string {
 export type BookingRequestDetails = {
   fullName: string;
   whatsapp: string;
-  email: string;
   notes: string;
 };
 
@@ -146,9 +145,6 @@ export function validateBookingRequest(details: BookingRequestDetails): BookingR
     errors.whatsapp = "Nomor WhatsApp wajib diisi.";
   } else if (!/^\+?[\d\s-]{9,15}$/.test(details.whatsapp.trim())) {
     errors.whatsapp = "Nomor WhatsApp tidak valid.";
-  }
-  if (details.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email.trim())) {
-    errors.email = "Format email tidak valid.";
   }
   return errors;
 }
@@ -196,7 +192,6 @@ export function buildWhatsAppBookingUrl({
     "*Data Pemesan*",
     `Nama Lengkap: ${details.fullName.trim()}`,
     `Nomor WhatsApp: ${details.whatsapp.trim()}`,
-    `Email: ${details.email.trim() || "-"}`,
     `Catatan Tambahan: ${details.notes.trim() || "-"}`,
     "",
     "Mohon konfirmasi ketersediaan kamar untuk tanggal tersebut. Terima kasih.",

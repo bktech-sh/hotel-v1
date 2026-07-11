@@ -75,9 +75,8 @@ export function StickyBookBar({
         <button
           type="button"
           onClick={onBookNow}
-          disabled={!checkIn || !checkOut}
           tabIndex={hidden ? -1 : 0}
-          className="flex min-h-[40px] shrink-0 items-center justify-center rounded-full bg-gold px-5 text-sm font-medium text-ivory transition-colors duration-200 hover:bg-brass disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-gold"
+          className="flex min-h-[40px] shrink-0 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-ivory shadow-[0_6px_18px_-4px_var(--color-gold)] transition-all duration-200 hover:bg-brass"
         >
           Book
         </button>

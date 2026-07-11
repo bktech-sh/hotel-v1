@@ -38,7 +38,7 @@ export const ROOMS: Room[] = [
     size: "42 m²",
     view: "Garden & ridge",
     sleeps: "2 guests",
-    priceIDR: 3_200_000,
+    priceIDR: 350_000,
     image:
       "https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=1100&auto=format&fit=crop",
     alt: "Deluxe Highland Room with warm interiors and a private balcony over the garden — temporary Unsplash photography.",
@@ -52,7 +52,7 @@ export const ROOMS: Room[] = [
     size: "68 m²",
     view: "Marapi volcano",
     sleeps: "2–3 guests",
-    priceIDR: 5_400_000,
+    priceIDR: 650_000,
     image:
       "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1100&auto=format&fit=crop",
     alt: "Highland Suite with a sitting room, full-height glass and a soaking tub facing the mountains — temporary Unsplash photography.",
@@ -66,7 +66,7 @@ export const ROOMS: Room[] = [
     size: "124 m²",
     view: "Panoramic caldera",
     sleeps: "2–4 guests",
-    priceIDR: 9_800_000,
+    priceIDR: 950_000,
     image:
       "https://images.unsplash.com/photo-1591088398332-8a7791972843?q=80&w=1100&auto=format&fit=crop",
     alt: "Grand Malindo Signature Suite with a peaked ceiling and a private terrace above the tea slopes — temporary Unsplash photography.",
@@ -81,7 +81,7 @@ export const ROOMS: Room[] = [
     size: "210 m²",
     view: "Valley & lake",
     sleeps: "4 guests",
-    priceIDR: 18_500_000,
+    priceIDR: 1_500_000,
     image:
       "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1100&auto=format&fit=crop",
     alt: "Private Ridgeline Villa with a plunge pool over the valley and fold-away walls — temporary Unsplash photography.",

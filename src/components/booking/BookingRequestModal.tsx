@@ -13,7 +13,7 @@ import {
   type BookingRequestErrors,
 } from "@/components/booking/types";
 
-const EMPTY_DETAILS: BookingRequestDetails = { fullName: "", whatsapp: "", email: "", notes: "" };
+const EMPTY_DETAILS: BookingRequestDetails = { fullName: "", whatsapp: "", notes: "" };
 
 export function BookingRequestModal({
   open,
@@ -77,95 +77,87 @@ export function BookingRequestModal({
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-[1000] flex items-end justify-center sm:items-center sm:p-6">
+    <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 sm:p-6">
       <div className="absolute inset-0 bg-obsidian/50" onClick={onClose} aria-hidden />
 
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={`${formId}-title`}
-        className="relative flex max-h-[90vh] w-full flex-col overflow-y-auto rounded-t-2xl bg-card shadow-lg sm:max-w-md sm:rounded-2xl"
+        className="relative flex h-[80vh] w-full flex-col overflow-hidden rounded-2xl bg-card shadow-lg sm:h-auto sm:max-h-[90vh] sm:max-w-md"
       >
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <p id={`${formId}-title`} className="text-lg text-foreground">Formulir Reservasi</p>
+        <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-2.5 sm:px-5 sm:py-4">
+          <p id={`${formId}-title`} className="text-base text-foreground sm:text-lg">Formulir Reservasi</p>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup formulir"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:h-9 sm:w-9"
           >
             <X size={18} weight="bold" aria-hidden />
           </button>
         </div>
 
-        <div className="border-b border-border bg-muted/40 px-5 py-4 text-sm">
+        <div className="shrink-0 border-b border-border bg-muted/40 px-4 py-2 text-xs sm:px-5 sm:py-4 sm:text-sm">
           <p className="font-medium text-foreground">{room.name}</p>
-          <p className="mt-1 text-muted-foreground">
+          <p className="mt-0.5 text-muted-foreground sm:mt-1">
             {formatDateID(checkIn)} — {formatDateID(checkOut)} · {nights > 0 ? `${nights} malam` : "-"} · {guests} tamu
           </p>
-          <p className="mt-1 font-medium text-foreground [font-variant-numeric:tabular-nums]">
+          <p className="mt-0.5 font-medium text-foreground [font-variant-numeric:tabular-nums] sm:mt-1">
             Total: {idr(total)}
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4 px-5 py-5">
-          <Field label="Nama Lengkap" error={errors.fullName} htmlFor={`${formId}-name`}>
-            <input
-              id={`${formId}-name`}
-              type="text"
-              autoComplete="name"
-              value={details.fullName}
-              onChange={(e) => update({ fullName: e.target.value })}
-              placeholder="cth. Budi Santoso"
-              className={inputClass(Boolean(errors.fullName))}
-            />
-          </Field>
+        <form onSubmit={handleSubmit} className="flex flex-1 flex-col justify-between gap-2 overflow-y-auto px-4 py-2.5 sm:flex-none sm:gap-4 sm:px-5 sm:py-5">
+          <div className="flex flex-col gap-2 sm:gap-4">
+            <Field label="Nama Lengkap" error={errors.fullName} htmlFor={`${formId}-name`}>
+              <input
+                id={`${formId}-name`}
+                type="text"
+                autoComplete="name"
+                value={details.fullName}
+                onChange={(e) => update({ fullName: e.target.value })}
+                placeholder="cth. Budi Santoso"
+                className={inputClass(Boolean(errors.fullName))}
+              />
+            </Field>
 
-          <Field label="Nomor WhatsApp" error={errors.whatsapp} htmlFor={`${formId}-wa`}>
-            <input
-              id={`${formId}-wa`}
-              type="tel"
-              autoComplete="tel"
-              value={details.whatsapp}
-              onChange={(e) => update({ whatsapp: e.target.value })}
-              placeholder="cth. 081234567890"
-              className={inputClass(Boolean(errors.whatsapp))}
-            />
-          </Field>
+            <Field label="Nomor WhatsApp" error={errors.whatsapp} htmlFor={`${formId}-wa`}>
+              <input
+                id={`${formId}-wa`}
+                type="tel"
+                autoComplete="tel"
+                value={details.whatsapp}
+                onChange={(e) => update({ whatsapp: e.target.value })}
+                placeholder="cth. 081234567890"
+                className={inputClass(Boolean(errors.whatsapp))}
+              />
+            </Field>
 
-          <Field label="Email (opsional)" error={errors.email} htmlFor={`${formId}-email`}>
-            <input
-              id={`${formId}-email`}
-              type="email"
-              autoComplete="email"
-              value={details.email}
-              onChange={(e) => update({ email: e.target.value })}
-              placeholder="cth. budi@email.com"
-              className={inputClass(Boolean(errors.email))}
-            />
-          </Field>
+            <Field label="Catatan Tambahan (opsional)" htmlFor={`${formId}-notes`}>
+              <textarea
+                id={`${formId}-notes`}
+                rows={2}
+                value={details.notes}
+                onChange={(e) => update({ notes: e.target.value })}
+                placeholder="cth. Permintaan lantai tinggi, kedatangan malam hari, dll."
+                className={`${inputClass(false)} resize-none`}
+              />
+            </Field>
+          </div>
 
-          <Field label="Catatan Tambahan (opsional)" htmlFor={`${formId}-notes`}>
-            <textarea
-              id={`${formId}-notes`}
-              rows={3}
-              value={details.notes}
-              onChange={(e) => update({ notes: e.target.value })}
-              placeholder="cth. Permintaan lantai tinggi, kedatangan malam hari, dll."
-              className={`${inputClass(false)} resize-none`}
-            />
-          </Field>
-
-          <button
-            type="submit"
-            className="mt-2 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-medium text-white transition-colors duration-200 hover:bg-[#1DA851]"
-          >
-            <WhatsappLogo size={18} weight="fill" aria-hidden />
-            Kirim via WhatsApp
-          </button>
-          <p className="text-center text-xs text-muted-foreground">
-            Anda akan diarahkan ke WhatsApp untuk mengirim detail reservasi ini ke tim kami.
-          </p>
+          <div>
+            <button
+              type="submit"
+              className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-medium text-white transition-colors duration-200 hover:bg-[#1DA851] sm:min-h-[48px]"
+            >
+              <WhatsappLogo size={18} weight="fill" aria-hidden />
+              Kirim via WhatsApp
+            </button>
+            <p className="mt-1.5 text-center text-[0.65rem] leading-snug text-muted-foreground sm:mt-2 sm:text-xs">
+              Anda akan diarahkan ke WhatsApp untuk mengirim detail reservasi ini ke tim kami.
+            </p>
+          </div>
         </form>
       </div>
     </div>,
@@ -174,7 +166,7 @@ export function BookingRequestModal({
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full min-h-[44px] rounded-lg border bg-transparent px-3.5 py-2.5 text-[0.95rem] text-foreground outline-none transition-colors duration-200 focus:border-gold ${
+  return `w-full min-h-[40px] rounded-lg border bg-transparent px-3.5 py-2 text-[0.9rem] text-foreground outline-none transition-colors duration-200 focus:border-gold sm:min-h-[44px] sm:py-2.5 sm:text-[0.95rem] ${
     hasError ? "border-destructive" : "border-border"
   }`;
 }
@@ -195,9 +187,9 @@ function Field({
       <label htmlFor={htmlFor} className="eyebrow block text-[0.55rem] text-muted-foreground">
         {label}
       </label>
-      <div className="mt-2">{children}</div>
+      <div className="mt-1 sm:mt-2">{children}</div>
       {error && (
-        <p role="alert" className="mt-1.5 text-sm text-destructive-soft">
+        <p role="alert" className="mt-1 text-xs text-destructive-soft sm:mt-1.5 sm:text-sm">
           {error}
         </p>
       )}
