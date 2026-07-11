@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -14,9 +15,11 @@ export default function BookPage() {
 
       <main id="main" className="flex-1 bg-background text-foreground">
         <div className="h-20 bg-ink" aria-hidden />
-        <section className="px-6 pt-16 pb-[var(--space-section)] lg:px-10">
+        <section className="px-6 pt-10 pb-(--space-section) lg:px-10">
           <div className="mx-auto max-w-7xl">
-            <BookingFlow />
+            <Suspense fallback={null}>
+              <BookingFlow />
+            </Suspense>
           </div>
         </section>
       </main>

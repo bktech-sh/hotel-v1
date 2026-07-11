@@ -1,4 +1,4 @@
-import { GALLERY, ROOMS, TESTIMONIALS, type Room } from "@/lib/content";
+import { GALLERY, ROOMS, TESTIMONIALS, idr, type Room } from "@/lib/content";
 
 export const GUEST_OPTIONS = ["1", "2", "3", "4", "5", "6"] as const;
 
@@ -7,6 +7,25 @@ export type SearchState = {
   checkOut: string;
   guests: string;
 };
+
+const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Builds validated initial SearchState from URL search params, discarding anything malformed. */
+export function initialSearchStateFromParams(params: URLSearchParams): SearchState {
+  const checkIn = params.get("checkIn") ?? "";
+  const checkOut = params.get("checkOut") ?? "";
+  const guests = params.get("guests");
+
+  const validDates =
+    DATE_KEY_RE.test(checkIn) && DATE_KEY_RE.test(checkOut) && nightsBetween(checkIn, checkOut) > 0;
+  const validGuests = guests && (GUEST_OPTIONS as readonly string[]).includes(guests);
+
+  return {
+    checkIn: validDates ? checkIn : "",
+    checkOut: validDates ? checkOut : "",
+    guests: validGuests ? guests : "2",
+  };
+}
 
 /** Nights between two YYYY-MM-DD strings, UTC-safe. 0 if invalid or non-positive. */
 export function nightsBetween(checkIn: string, checkOut: string): number {
@@ -97,4 +116,92 @@ export function roomReviews(room: Room) {
   const offset = roomIndex < 0 ? 0 : roomIndex;
   const rotated = [...TESTIMONIALS.slice(offset), ...TESTIMONIALS.slice(0, offset)];
   return rotated;
+}
+
+/** "3 Agustus 2026" style, Indonesian month names, from a YYYY-MM-DD key. */
+const MONTH_NAMES_ID = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+] as const;
+
+export function formatDateID(value: string): string {
+  const date = fromDateKey(value);
+  if (!date) return "-";
+  return `${date.getDate()} ${MONTH_NAMES_ID[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+export type BookingRequestDetails = {
+  fullName: string;
+  whatsapp: string;
+  email: string;
+  notes: string;
+};
+
+export type BookingRequestErrors = Partial<Record<keyof BookingRequestDetails, string>>;
+
+export function validateBookingRequest(details: BookingRequestDetails): BookingRequestErrors {
+  const errors: BookingRequestErrors = {};
+  if (!details.fullName.trim()) errors.fullName = "Nama lengkap wajib diisi.";
+  if (!details.whatsapp.trim()) {
+    errors.whatsapp = "Nomor WhatsApp wajib diisi.";
+  } else if (!/^\+?[\d\s-]{9,15}$/.test(details.whatsapp.trim())) {
+    errors.whatsapp = "Nomor WhatsApp tidak valid.";
+  }
+  if (details.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email.trim())) {
+    errors.email = "Format email tidak valid.";
+  }
+  return errors;
+}
+
+const WHATSAPP_NUMBER = "6281268529556";
+
+/** Builds the full booking-request WhatsApp deep link with a rich, formatted message. */
+export function buildWhatsAppBookingUrl({
+  room,
+  checkIn,
+  checkOut,
+  guests,
+  details,
+}: {
+  room: Room;
+  checkIn: string;
+  checkOut: string;
+  guests: string;
+  details: BookingRequestDetails;
+}): string {
+  const nights = nightsBetween(checkIn, checkOut);
+  const total = nights > 0 ? room.priceIDR * nights : room.priceIDR;
+
+  const lines = [
+    "*PERMINTAAN RESERVASI — GRAND MALINDO HOTEL*",
+    "",
+    "Halo, saya ingin memesan kamar dengan detail berikut:",
+    "",
+    "*Detail Kamar*",
+    `Tipe Kamar: ${room.name}`,
+    `Ukuran: ${room.size}`,
+    `Pemandangan: ${room.view}`,
+    `Kapasitas: ${room.sleeps}`,
+    "",
+    "*Detail Menginap*",
+    `Check In: ${formatDateID(checkIn)}`,
+    `Check Out: ${formatDateID(checkOut)}`,
+    `Jumlah Malam: ${nights > 0 ? nights : "-"}`,
+    `Jumlah Tamu: ${guests} ${guests === "1" ? "orang" : "orang"}`,
+    "",
+    "*Rincian Harga*",
+    `Harga per Malam: ${idr(room.priceIDR)}`,
+    `Total Harga: ${idr(total)}`,
+    "",
+    "*Data Pemesan*",
+    `Nama Lengkap: ${details.fullName.trim()}`,
+    `Nomor WhatsApp: ${details.whatsapp.trim()}`,
+    `Email: ${details.email.trim() || "-"}`,
+    `Catatan Tambahan: ${details.notes.trim() || "-"}`,
+    "",
+    "Mohon konfirmasi ketersediaan kamar untuk tanggal tersebut. Terima kasih.",
+  ];
+
+  const text = encodeURIComponent(lines.join("\n"));
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
 }

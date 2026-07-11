@@ -27,7 +27,7 @@ export function Navbar() {
       >
         {/* Wordmark */}
         <a
-          href="#top"
+          href="/"
           className="group flex flex-col leading-none text-on-dark"
           aria-label="Grand Malindo Hotel — home"
         >

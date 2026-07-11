@@ -1,6 +1,10 @@
-import Image from "next/image";
-import { Ruler, Mountains, User } from "@phosphor-icons/react/dist/ssr";
+"use client";
+
+import { useRouter } from "next/navigation";
+import { Ruler, Mountains, User, ArrowRight } from "@phosphor-icons/react";
 import { idr, type Room } from "@/lib/content";
+import { RoomCardCarousel } from "@/components/booking/RoomCardCarousel";
+import { roomGallery } from "@/components/booking/types";
 
 export function RoomList({ rooms }: { rooms: Room[] }) {
   if (rooms.length === 0) {
@@ -24,18 +28,23 @@ export function RoomList({ rooms }: { rooms: Room[] }) {
 }
 
 function RoomCard({ room }: { room: Room }) {
+  const router = useRouter();
+
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow duration-200 hover:shadow-md sm:flex-row">
-      <div className="relative h-56 w-full shrink-0 sm:h-auto sm:w-72">
-        <Image
-          src={room.image}
-          alt={room.alt}
-          fill
-          loading="lazy"
-          sizes="(max-width: 640px) 100vw, 288px"
-          className="object-cover"
-        />
-      </div>
+    <article
+      onClick={() => router.push(`/book/${room.id}`)}
+      role="link"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          router.push(`/book/${room.id}`);
+        }
+      }}
+      aria-label={`View ${room.name}`}
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow duration-200 hover:shadow-md sm:flex-row"
+    >
+      <RoomCardCarousel photos={roomGallery(room)} roomName={room.name} />
 
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
@@ -60,12 +69,10 @@ function RoomCard({ room }: { room: Room }) {
             </span>
             <span className="text-xs text-muted-foreground"> / night</span>
           </p>
-          <a
-            href={`/book/${room.id}`}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gold px-6 text-sm font-medium text-ivory transition-colors duration-200 hover:bg-brass"
-          >
+          <span className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gold px-6 text-sm font-medium text-ivory transition-colors duration-200 group-hover:bg-brass">
             Select room
-          </a>
+            <ArrowRight size={15} weight="bold" aria-hidden />
+          </span>
         </div>
       </div>
     </article>

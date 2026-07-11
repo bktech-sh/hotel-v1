@@ -23,7 +23,7 @@ export function GuestDropdown({
     if (!open || !rootRef.current) return;
     const update = () => {
       const rect = rootRef.current!.getBoundingClientRect();
-      setCoords({ top: rect.bottom + window.scrollY + 8, left: rect.left + window.scrollX, width: rect.width });
+      setCoords({ top: rect.bottom + 8, left: rect.left, width: rect.width });
     };
     update();
     window.addEventListener("scroll", update, true);

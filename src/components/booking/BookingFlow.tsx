@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ROOMS } from "@/lib/content";
 import { Reveal } from "@/components/ui/Reveal";
 import { DateSelector } from "@/components/booking/DateSelector";
@@ -10,12 +11,16 @@ import { RoomList } from "@/components/booking/RoomList";
 import {
   applyFilters,
   DEFAULT_FILTERS,
+  initialSearchStateFromParams,
   type RoomFilters as RoomFiltersState,
   type SearchState,
 } from "@/components/booking/types";
 
 export function BookingFlow() {
-  const [search, setSearch] = useState<SearchState>({ checkIn: "", checkOut: "", guests: "2" });
+  const searchParams = useSearchParams();
+  const [search, setSearch] = useState<SearchState>(() =>
+    initialSearchStateFromParams(searchParams)
+  );
   const [filters, setFilters] = useState<RoomFiltersState>(DEFAULT_FILTERS);
 
   const rooms = applyFilters(ROOMS, filters);

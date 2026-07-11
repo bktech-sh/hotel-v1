@@ -2,12 +2,30 @@ import Image from "next/image";
 import {
   InstagramLogo,
   FacebookLogo,
-  Phone,
+  WhatsappLogo,
   EnvelopeSimple,
 } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/ui/Reveal";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
 import { NAV_LINKS } from "@/lib/content";
+
+const WHATSAPP_NUMBER = "6281268529556";
+
+const RESERVATION_ENQUIRY_TEXT = encodeURIComponent(
+  "Halo, saya ingin menanyakan ketersediaan kamar di Grand Malindo Hotel.\n\n" +
+    "Mohon informasi mengenai:\n" +
+    "- Tipe kamar yang tersedia\n" +
+    "- Tanggal check-in & check-out\n" +
+    "- Jumlah tamu\n\n" +
+    "Terima kasih."
+);
+
+const GENERAL_ENQUIRY_TEXT = encodeURIComponent(
+  "Halo, saya ingin bertanya lebih lanjut mengenai Grand Malindo Hotel. Terima kasih."
+);
+
+const RESERVATION_WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${RESERVATION_ENQUIRY_TEXT}`;
+const GENERAL_WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${GENERAL_ENQUIRY_TEXT}`;
 
 export function Footer() {
   return (
@@ -36,19 +54,15 @@ export function Footer() {
             </p>
           </Reveal>
 
-          <Reveal delay={140} className="mt-10 flex flex-wrap items-center justify-center gap-5">
+          <Reveal delay={140} className="mt-10 flex justify-center">
             <a
-              href="mailto:reservations@grandmalindo.example"
-              className="inline-flex min-h-[52px] items-center bg-gold px-9 text-sm font-medium tracking-wide text-ivory transition-colors duration-200 hover:bg-brass"
+              href={RESERVATION_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[52px] items-center gap-2 bg-gold px-9 text-sm font-medium tracking-wide text-ivory transition-colors duration-200 hover:bg-brass"
             >
+              <WhatsappLogo size={18} weight="fill" aria-hidden />
               Request a Reservation
-            </a>
-            <a
-              href="tel:+62751123456"
-              className="inline-flex min-h-[52px] items-center gap-2 border border-on-dark/30 px-9 text-sm text-on-dark transition-colors duration-200 hover:border-gold hover:text-gold-soft"
-            >
-              <Phone size={16} weight="light" aria-hidden />
-              +62 751 123 456
             </a>
           </Reveal>
         </div>
@@ -67,9 +81,14 @@ export function Footer() {
                 Sumatera Barat, Indonesia.
               </p>
               <div className="mt-6 space-y-2 text-sm text-on-dark-muted">
-                <a href="tel:+62751123456" className="flex items-center gap-2.5 transition-colors hover:text-on-dark">
-                  <Phone size={16} weight="light" aria-hidden />
-                  +62 751 123 456
+                <a
+                  href={GENERAL_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 transition-colors hover:text-on-dark"
+                >
+                  <WhatsappLogo size={16} weight="light" aria-hidden />
+                  0812 6852 9556
                 </a>
                 <a
                   href="mailto:reservations@grandmalindo.example"

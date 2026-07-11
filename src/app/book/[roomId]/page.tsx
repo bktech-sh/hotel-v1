@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { CaretRight, Ruler, Mountains, User } from "@phosphor-icons/react/dist/ssr";
-import { ROOMS, idr } from "@/lib/content";
+import { ROOMS } from "@/lib/content";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { RoomGallery } from "@/components/booking/RoomGallery";
 import { RoomReviews } from "@/components/booking/RoomReviews";
-import { RoomSummaryCard } from "@/components/booking/RoomSummaryCard";
+import { RoomBookingSection } from "@/components/booking/RoomBookingSection";
 import { roomGallery, roomRating, roomReviews } from "@/components/booking/types";
 
 export function generateStaticParams() {
@@ -43,11 +44,11 @@ export default async function RoomDetailPage({
       <main id="main" className="flex-1 bg-background text-foreground">
         <div className="h-20 bg-ink" aria-hidden />
 
-        <div className="mx-auto max-w-7xl px-6 pt-8 pb-[var(--space-section)] lg:px-10">
+        <div className="mx-auto max-w-7xl px-6 pt-8 pb-(--space-section) lg:px-10">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-muted-foreground">
-            <a href="/" className="transition-colors hover:text-gold">Home</a>
+            <Link href="/" className="transition-colors hover:text-gold">Home</Link>
             <CaretRight size={12} weight="bold" aria-hidden />
-            <a href="/book" className="transition-colors hover:text-gold">Rooms &amp; Suites</a>
+            <Link href="/book" className="transition-colors hover:text-gold">Rooms &amp; Suites</Link>
             <CaretRight size={12} weight="bold" aria-hidden />
             <span className="text-foreground">{room.name}</span>
           </nav>
@@ -78,7 +79,7 @@ export default async function RoomDetailPage({
             </div>
 
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <RoomSummaryCard room={room} />
+              <RoomBookingSection room={room} />
             </div>
           </div>
         </div>

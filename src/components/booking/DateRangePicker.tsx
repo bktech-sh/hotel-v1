@@ -32,13 +32,17 @@ export function DateRangePicker({
   checkIn,
   checkOut,
   onChange,
+  compact = false,
 }: {
   checkIn: string;
   checkOut: string;
   onChange: (next: { checkIn: string; checkOut: string }) => void;
+  compact?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [hoverDate, setHoverDate] = useState<string | null>(null);
+  const [draftCheckIn, setDraftCheckIn] = useState(checkIn);
+  const [draftCheckOut, setDraftCheckOut] = useState(checkOut);
   const [viewMonth, setViewMonth] = useState(() => {
     const start = fromDateKey(checkIn) ?? TODAY;
     return new Date(start.getFullYear(), start.getMonth(), 1);
@@ -47,11 +51,30 @@ export function DateRangePicker({
   const rootRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
+  function openPicker() {
+    setDraftCheckIn(checkIn);
+    setDraftCheckOut(checkOut);
+    setOpen(true);
+  }
+
+  function closeWithoutConfirm() {
+    setOpen(false);
+  }
+
+  function confirmSelection() {
+    onChange({ checkIn: draftCheckIn, checkOut: draftCheckOut });
+    setOpen(false);
+  }
+
   useLayoutEffect(() => {
     if (!open || !rootRef.current) return;
     const update = () => {
       const rect = rootRef.current!.getBoundingClientRect();
-      setCoords({ top: rect.bottom + window.scrollY + 8, left: rect.left + window.scrollX, width: rect.width });
+      const margin = 12;
+      const panelWidth = Math.min(640, window.innerWidth * 0.9);
+      const maxLeft = window.innerWidth - panelWidth - margin;
+      const left = Math.min(Math.max(rect.left, margin), Math.max(maxLeft, margin));
+      setCoords({ top: rect.bottom + 8, left, width: rect.width });
     };
     update();
     window.addEventListener("scroll", update, true);
@@ -68,10 +91,10 @@ export function DateRangePicker({
       const target = e.target as Node;
       if (rootRef.current?.contains(target)) return;
       if (panelRef.current?.contains(target)) return;
-      setOpen(false);
+      closeWithoutConfirm();
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") closeWithoutConfirm();
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -81,23 +104,24 @@ export function DateRangePicker({
     };
   }, [open]);
 
-  const nights = nightsBetween(checkIn, checkOut);
+  const draftNights = nightsBetween(draftCheckIn, draftCheckOut);
 
-  const rangeEnd = checkOut || (hoverDate && checkIn && !checkOut ? hoverDate : "");
-  const rangeLo = checkIn && rangeEnd ? (checkIn < rangeEnd ? checkIn : rangeEnd) : "";
-  const rangeHi = checkIn && rangeEnd ? (checkIn < rangeEnd ? rangeEnd : checkIn) : "";
+  const rangeEnd = draftCheckOut || (hoverDate && draftCheckIn && !draftCheckOut ? hoverDate : "");
+  const rangeLo = draftCheckIn && rangeEnd ? (draftCheckIn < rangeEnd ? draftCheckIn : rangeEnd) : "";
+  const rangeHi = draftCheckIn && rangeEnd ? (draftCheckIn < rangeEnd ? rangeEnd : draftCheckIn) : "";
 
   function handlePick(key: string) {
-    if (!checkIn || (checkIn && checkOut)) {
-      onChange({ checkIn: key, checkOut: "" });
+    if (!draftCheckIn || (draftCheckIn && draftCheckOut)) {
+      setDraftCheckIn(key);
+      setDraftCheckOut("");
       return;
     }
-    if (key <= checkIn) {
-      onChange({ checkIn: key, checkOut: "" });
+    if (key <= draftCheckIn) {
+      setDraftCheckIn(key);
+      setDraftCheckOut("");
       return;
     }
-    onChange({ checkIn, checkOut: key });
-    setOpen(false);
+    setDraftCheckOut(key);
   }
 
   const label = checkIn && checkOut
@@ -110,22 +134,32 @@ export function DateRangePicker({
     <div ref={rootRef} className="relative flex min-w-0 flex-[2]">
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => (open ? closeWithoutConfirm() : openPicker())}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="flex min-h-[40px] w-full cursor-pointer items-center gap-2.5 px-3.5 py-1.5 text-left sm:min-h-[48px] sm:gap-3 sm:px-5 sm:py-2.5"
+        className={
+          compact
+            ? "flex min-h-[40px] w-full cursor-pointer items-center gap-2 px-3.5 py-1.5 text-left"
+            : "flex min-h-[40px] w-full cursor-pointer items-center gap-2.5 px-3.5 py-1.5 text-left sm:min-h-[48px] sm:gap-3 sm:px-5 sm:py-2.5"
+        }
       >
         <span className="shrink-0 text-gold">
-          <CalendarBlank size={18} weight="light" aria-hidden />
+          <CalendarBlank size={compact ? 15 : 18} weight="light" aria-hidden />
         </span>
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="eyebrow text-[0.5rem] text-muted-foreground sm:text-[0.55rem]">
-            Check In — Check Out
-          </span>
-          <span className="truncate text-[0.85rem] text-foreground sm:text-[0.95rem]">
+        {compact ? (
+          <span className="truncate text-sm text-foreground">
             {label || "Select dates"}
           </span>
-        </span>
+        ) : (
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="eyebrow text-[0.5rem] text-muted-foreground sm:text-[0.55rem]">
+              Check In — Check Out
+            </span>
+            <span className="truncate text-[0.85rem] text-foreground sm:text-[0.95rem]">
+              {label || "Select dates"}
+            </span>
+          </span>
+        )}
       </button>
 
       {open &&
@@ -145,9 +179,9 @@ export function DateRangePicker({
               >
                 <CaretLeft size={16} weight="bold" aria-hidden />
               </button>
-              {nights > 0 && (
+              {draftNights > 0 && (
                 <p className="text-sm text-muted-foreground">
-                  {nights} {nights === 1 ? "night" : "nights"}
+                  {draftNights} {draftNights === 1 ? "night" : "nights"}
                 </p>
               )}
               <button
@@ -163,7 +197,7 @@ export function DateRangePicker({
             <div className="grid grid-cols-1 gap-6 p-4 sm:grid-cols-2">
               <MonthGrid
                 month={viewMonth}
-                checkIn={checkIn}
+                checkIn={draftCheckIn}
                 rangeLo={rangeLo}
                 rangeHi={rangeHi}
                 onPick={handlePick}
@@ -171,13 +205,31 @@ export function DateRangePicker({
               />
               <MonthGrid
                 month={addMonths(viewMonth, 1)}
-                checkIn={checkIn}
+                checkIn={draftCheckIn}
                 rangeLo={rangeLo}
                 rangeHi={rangeHi}
                 onPick={handlePick}
                 onHover={setHoverDate}
                 className="hidden sm:block"
               />
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3">
+              <p className="text-sm text-muted-foreground">
+                {draftCheckIn && draftCheckOut
+                  ? `${formatDisplay(draftCheckIn)} — ${formatDisplay(draftCheckOut)}`
+                  : draftCheckIn
+                    ? `${formatDisplay(draftCheckIn)} — Select checkout`
+                    : "Select your dates"}
+              </p>
+              <button
+                type="button"
+                onClick={confirmSelection}
+                disabled={!draftCheckIn || !draftCheckOut}
+                className="flex min-h-[40px] shrink-0 items-center justify-center rounded-full bg-gold px-6 text-sm font-medium text-ivory transition-colors duration-200 hover:bg-brass disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-gold"
+              >
+                Confirm
+              </button>
             </div>
           </div>,
           document.body
