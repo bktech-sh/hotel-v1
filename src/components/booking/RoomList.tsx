@@ -4,9 +4,18 @@ import { useRouter } from "next/navigation";
 import { Ruler, Mountains, User, ArrowRight } from "@phosphor-icons/react";
 import { idr, type Room } from "@/lib/content";
 import { RoomCardCarousel } from "@/components/booking/RoomCardCarousel";
-import { roomGallery } from "@/components/booking/types";
+import { roomGallery, type SearchState } from "@/components/booking/types";
 
-export function RoomList({ rooms }: { rooms: Room[] }) {
+function buildRoomHref(roomId: string, search: SearchState): string {
+  const params = new URLSearchParams();
+  if (search.checkIn) params.set("checkIn", search.checkIn);
+  if (search.checkOut) params.set("checkOut", search.checkOut);
+  if (search.guests) params.set("guests", search.guests);
+  const query = params.toString();
+  return `/book/${roomId}${query ? `?${query}` : ""}`;
+}
+
+export function RoomList({ rooms, search }: { rooms: Room[]; search: SearchState }) {
   if (rooms.length === 0) {
     return (
       <div className="flex min-h-[16rem] flex-col items-center justify-center rounded-xl border border-dashed border-border p-10 text-center">
@@ -20,25 +29,26 @@ export function RoomList({ rooms }: { rooms: Room[] }) {
     <ul className="space-y-5">
       {rooms.map((room) => (
         <li key={room.id}>
-          <RoomCard room={room} />
+          <RoomCard room={room} search={search} />
         </li>
       ))}
     </ul>
   );
 }
 
-function RoomCard({ room }: { room: Room }) {
+function RoomCard({ room, search }: { room: Room; search: SearchState }) {
   const router = useRouter();
+  const href = buildRoomHref(room.id, search);
 
   return (
     <article
-      onClick={() => router.push(`/book/${room.id}`)}
+      onClick={() => router.push(href)}
       role="link"
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          router.push(`/book/${room.id}`);
+          router.push(href);
         }
       }}
       aria-label={`View ${room.name}`}

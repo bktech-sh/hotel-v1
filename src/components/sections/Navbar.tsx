@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { List, X } from "@phosphor-icons/react";
 import { NAV_LINKS } from "@/lib/content";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -44,7 +47,7 @@ export function Navbar() {
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a
-                href={link.href}
+                href={isHome ? link.href : `/${link.href}`}
                 className="relative text-sm text-on-dark/85 transition-colors duration-200 hover:text-on-dark after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-[width] after:duration-300 hover:after:w-full"
               >
                 {link.label}
@@ -85,7 +88,7 @@ export function Navbar() {
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a
-                href={link.href}
+                href={isHome ? link.href : `/${link.href}`}
                 onClick={() => setOpen(false)}
                 className="flex min-h-[44px] items-center text-on-dark/90 transition-colors hover:text-gold-soft"
               >

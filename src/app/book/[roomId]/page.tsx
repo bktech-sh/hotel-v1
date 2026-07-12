@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { CaretRight, Ruler, Mountains, User } from "@phosphor-icons/react/dist/ssr";
 import { ROOMS } from "@/lib/content";
@@ -79,7 +80,9 @@ export default async function RoomDetailPage({
             </div>
 
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <RoomBookingSection room={room} />
+              <Suspense fallback={null}>
+                <RoomBookingSection room={room} />
+              </Suspense>
             </div>
           </div>
         </div>

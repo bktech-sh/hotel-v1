@@ -9,7 +9,7 @@ import { FilterSheet } from "@/components/booking/FilterSheet";
 import { RoomList } from "@/components/booking/RoomList";
 import {
   applyFilters,
-  DEFAULT_FILTERS,
+  initialFiltersFromSearch,
   initialSearchStateFromParams,
   type RoomFilters as RoomFiltersState,
   type SearchState,
@@ -20,7 +20,9 @@ export function BookingFlow() {
   const [search, setSearch] = useState<SearchState>(() =>
     initialSearchStateFromParams(searchParams)
   );
-  const [filters, setFilters] = useState<RoomFiltersState>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<RoomFiltersState>(() =>
+    initialFiltersFromSearch(initialSearchStateFromParams(searchParams))
+  );
 
   const rooms = applyFilters(ROOMS, filters);
 
@@ -44,7 +46,7 @@ export function BookingFlow() {
           <RoomFilters filters={filters} onChange={(next) => setFilters((f) => ({ ...f, ...next }))} />
         </div>
 
-        <RoomList rooms={rooms} />
+        <RoomList rooms={rooms} search={search} />
       </div>
     </div>
   );

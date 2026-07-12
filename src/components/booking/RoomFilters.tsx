@@ -1,8 +1,8 @@
 "use client";
 
 import { idr } from "@/lib/content";
+import { GuestDropdown } from "@/components/booking/GuestDropdown";
 import {
-  GUEST_OPTIONS,
   PRICE_BOUNDS,
   VIEW_OPTIONS,
   type RoomFilters as RoomFiltersState,
@@ -35,20 +35,12 @@ export function RoomFilters({
         </div>
       </div>
 
-      <div>
-        <p className="eyebrow text-[0.6rem] text-muted-foreground">Guests</p>
-        <select
-          value={filters.guests}
-          onChange={(e) => onChange({ guests: Number(e.target.value) })}
-          className="mt-3 min-h-[44px] w-full rounded-md border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-gold"
-          aria-label="Minimum guest capacity"
-        >
-          {GUEST_OPTIONS.map((n) => (
-            <option key={n} value={n}>
-              {n} {n === "1" ? "guest" : "guests"}
-            </option>
-          ))}
-        </select>
+      <div className="rounded-xl border border-border">
+        <GuestDropdown
+          value={String(filters.guests)}
+          onChange={(next) => onChange({ guests: Number(next) })}
+          label="Guests"
+        />
       </div>
 
       <div>

@@ -87,6 +87,15 @@ export const DEFAULT_FILTERS: RoomFilters = {
   views: [],
 };
 
+/** Seeds RoomFilters.guests from a validated SearchState (e.g. the homepage's guest selection). */
+export function initialFiltersFromSearch(search: SearchState): RoomFilters {
+  const guests = Number(search.guests);
+  return {
+    ...DEFAULT_FILTERS,
+    guests: Number.isFinite(guests) && guests > 0 ? guests : DEFAULT_FILTERS.guests,
+  };
+}
+
 export function applyFilters(rooms: Room[], filters: RoomFilters): Room[] {
   return rooms.filter((r) => {
     if (r.priceIDR > filters.priceMax) return false;
